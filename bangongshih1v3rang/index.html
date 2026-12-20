@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>办公室h1v3_企业办公安全方案_智能门禁访客管理</title>
+<meta name="description" content="办公室h1v3专注企业办公安全与智能化，提供门禁系统、访客管理、环境监测与运维服务，助力企业高效安全运营。">
+<meta name="keywords" content="办公室h1v3,办公安全方案,智能门禁,访客管理,企业办公环境">
+<link rel="canonical" href="https://www.h1v3-office.cn/">
+<meta property="og:title" content="办公室h1v3_企业办公安全方案_智能门禁访客管理">
+<meta property="og:description" content="办公室h1v3专注企业办公安全与智能化，提供门禁系统、访客管理、环境监测与运维服务，助力企业高效安全运营。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-dark:#143d5c;
+  --brand-light:#e6f2fa;
+  --accent:#e08a2c;
+  --accent-dark:#b96a17;
+  --ink:#1c2733;
+  --ink-soft:#4b5c6b;
+  --line:#d4e1ea;
+  --bg:#f6fafd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(20,61,92,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.container{width:min(1120px,92vw);margin:0 auto}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:200}
+.skip-link:focus{left:1rem;top:1rem}
+header.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{font-size:1.3rem;font-weight:800;letter-spacing:.02em;color:var(--brand-dark);display:flex;align-items:center;gap:.5rem}
+.logo .dot{width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);display:inline-block}
+nav.main-nav ul{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0}
+nav.main-nav a{color:var(--ink-soft);font-weight:600;font-size:.96rem;padding:.3rem 0;border-bottom:2px solid transparent}
+nav.main-nav a:hover,nav.main-nav a:focus{color:var(--brand);border-bottom-color:var(--accent);text-decoration:none}
+.nav-toggle{display:none;background:var(--brand-light);border:1px solid var(--line);color:var(--brand-dark);font-size:1.3rem;border-radius:10px;padding:.3rem .7rem;cursor:pointer}
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  nav.main-nav{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:none}
+  nav.main-nav.open{display:block}
+  nav.main-nav ul{flex-direction:column;gap:0;padding:.5rem 0}
+  nav.main-nav a{display:block;padding:.8rem 1.2rem;border-bottom:1px solid var(--line)}
+}
+.hero{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand) 60%,#2b7fb0);
+  color:#fff;padding:4.2rem 0 3.6rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-10vw;width:36vw;height:36vw;
+  background:radial-gradient(circle,rgba(224,138,44,.35),transparent 65%);border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;position:relative;z-index:1}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.3;margin:0 0 1rem}
+.hero p{font-size:1.05rem;color:#e4f0f9;margin:0 0 1.6rem;max-width:38rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{display:inline-block;padding:.75rem 1.6rem;border-radius:999px;font-weight:700;border:2px solid transparent;cursor:pointer;font-size:.98rem;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.2);text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-visual{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:var(--radius);padding:1rem;box-shadow:0 18px 40px rgba(0,0,0,.22);
+}
+.hero-visual figcaption{font-size:.82rem;color:#cfe3f1;margin-top:.5rem;text-align:center}
+section{padding:3.6rem 0}
+.section-title{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:0 0 .6rem;color:var(--brand-dark)}
+.section-lead{color:var(--ink-soft);margin:0 0 2rem;max-width:46rem}
+.grid{display:grid;gap:1.4rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(20,61,92,.16);border-color:var(--brand)}
+.card h3{margin:.2rem 0 .5rem;font-size:1.1rem;color:var(--brand-dark)}
+.card p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--brand-dark);background:var(--brand-light);border-radius:999px;padding:.15rem .7rem;margin-bottom:.6rem}
+.thumb{border-radius:10px;overflow:hidden;margin-bottom:.9rem;aspect-ratio:16/9;background:var(--brand-light)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .thumb img{transform:scale(1.06)}
+.solution{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;margin-bottom:2.4rem}
+.solution:nth-child(even) .solution-media{order:2}
+@media (max-width:860px){.solution{grid-template-columns:1fr}.solution:nth-child(even) .solution-media{order:0}}
+.solution-media img{border-radius:var(--radius);box-shadow:var(--shadow);width:100%}
+.solution h3{color:var(--brand-dark);font-size:1.3rem;margin:0 0 .6rem}
+.solution p{color:var(--ink-soft);margin:0 0 .8rem}
+.feature-list{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+.feature-list li{padding-left:1.4rem;position:relative;color:var(--ink-soft);font-size:.95rem}
+.feature-list li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+.stats{background:var(--brand-dark);color:#fff}
+.stats .grid-4{gap:1rem}
+.stat{text-align:center;padding:1.2rem .6rem;background:rgba(255,255,255,.06);border-radius:var(--radius);border:1px solid rgba(255,255,255,.14)}
+.stat strong{display:block;font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--accent);line-height:1.2}
+.stat span{font-size:.9rem;color:#cfe3f1}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.6rem}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:.4rem 1rem;font-size:.88rem;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.news-item{display:flex;gap:1rem;align-items:flex-start}
+.news-item .date{flex:0 0 auto;text-align:center;background:var(--brand-light);border-radius:10px;padding:.5rem .7rem;color:var(--brand-dark);font-weight:700;line-height:1.2}
+.news-item .date span{display:block;font-size:.72rem;font-weight:500}
+.news-item h3{font-size:1.02rem;margin:.1rem 0 .35rem}
+.news-item p{font-size:.92rem;margin:0;color:var(--ink-soft)}
+.news-item .actions{margin-top:.6rem;display:flex;gap:.8rem;align-items:center;font-size:.86rem}
+.like-btn,.fav-btn,.copy-btn{background:none;border:1px solid var(--line);border-radius:999px;padding:.2rem .75rem;cursor:pointer;color:var(--ink-soft);font-size:.84rem;transition:all .2s}
+.like-btn:hover,.fav-btn:hover,.copy-btn:hover{border-color:var(--brand);color:var(--brand)}
+.like-btn.liked{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fav-btn.faved{background:var(--brand);color:#fff;border-color:var(--brand)}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.8rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--brand-dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q::after{content:"＋";font-size:1.1rem;color:var(--accent)}
+.faq-item.open .faq-q::after{content:"－"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.2rem;color:var(--ink-soft);font-size:.95rem}
+.faq-item.open .faq-a{max-height:22rem;padding-bottom:1rem}
+.cta-band{
+  background:linear-gradient(120deg,var(--brand),#2f86b8);
+  color:#fff;border-radius:var(--radius);padding:2.6rem;text-align:center;
+  box-shadow:var(--shadow);
+}
+.cta-band h2{margin:0 0 .7rem;color:#fff}
+.cta-band p{margin:0 auto 1.4rem;max-width:40rem;color:#e4f0f9}
+footer.site-footer{background:#102a3d;color:#b9cfe0;padding:3rem 0 1.4rem;margin-top:3rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.footer-grid{grid-template-columns:1fr}}
+footer h4{color:#fff;margin:0 0 .8rem;font-size:1rem}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem}
+footer a{color:#b9cfe0}
+footer a:hover{color:#fff}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1rem;font-size:.84rem;text-align:center;color:#8fadc4}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.2rem;cursor:pointer;
+  box-shadow:0 6px 18px rgba(20,61,92,.35);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark)}
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translateX(-50%) translateY(18px);
+  background:var(--ink);color:#fff;padding:.65rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .3s;z-index:150;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-mask{position:fixed;inset:0;background:rgba(16,42,61,.6);display:none;align-items:center;justify-content:center;z-index:160;padding:1rem}
+.modal-mask.show{display:flex}
+.modal{background:#fff;border-radius:var(--radius);max-width:520px;width:100%;padding:1.6rem;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal h3{margin-top:0;color:var(--brand-dark)}
+.modal p{color:var(--ink-soft);font-size:.95rem}
+.modal-close{float:right;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--ink-soft)}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top"><span class="dot"></span>办公室h1v3</a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#solutions">安全方案</a></li>
+        <li><a href="#data">运营数据</a></li>
+        <li><a href="#scenes">应用场景</a></li>
+        <li><a href="#news">行业资讯</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <h1>办公室h1v3｜让企业办公空间更安全、更智能</h1>
+        <p>办公室h1v3围绕企业真实办公场景，提供门禁通行、访客管理、环境监测与运维托管的一体化方案。从总部大楼到分支机构，从访客登记到权限审计，我们让每一次出入都有迹可循，让每一处办公区域都处于可控状态。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">获取定制方案</a>
+          <a class="btn btn-ghost" href="#solutions">查看安全方案</a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=70" alt="现代化办公室h1v3办公安全空间实景，明亮办公区与智能门禁通道" loading="eager">
+        <figcaption>办公室h1v3智能办公空间示意</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">关于办公室h1v3</h2>
+      <p class="section-lead">办公室h1v3是一套面向企业办公安全管理与实际运营的解决方案。我们关注的不只是硬件设备的堆叠，更是企业日常办公中通行效率、权限边界、访客体验与应急响应之间的平衡。</p>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="tag">核心能力</span>
+          <h3>一体化的办公安全方案</h3>
+          <p>办公室h1v3将门禁、访客、视频与告警统一在一个管理视角下，管理员无需在多个系统之间切换，即可完成权限下发、记录追溯与异常处置，显著降低办公安全管理的人工成本。</p>
+        </article>
+        <article class="card">
+          <span class="tag">实施方式</span>
+          <h3>轻量化部署与平滑升级</h3>
+          <p>针对既有办公楼宇，办公室h1v3支持在不中断日常办公的前提下分区分批实施，兼容主流门禁控制器与身份凭证，让企业按预算与节奏推进办公安全升级。</p>
+        </article>
+        <article class="card">
+          <span class="tag">长期价值</span>
+          <h3>持续运维与数据沉淀</h3>
+          <p>办公室h1v3提供巡检、备件与远程支持服务，并持续沉淀通行与访客数据，帮助企业复盘办公区域使用率，为工位调整、楼层规划与安全策略优化提供依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <h2 class="section-title">办公室h1v3 四大安全方案</h2>
+      <p class="section-lead">围绕企业办公安全的核心诉求，办公室h1v3形成四条相互配合的能力主线，覆盖员工、访客、环境与运维四个维度。</p>
+
+      <div class="solution">
+        <div class="solution-media">
+          <img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=70" alt="办公室h1v3智能门禁闸机，员工刷卡通行办公区" loading="lazy">
+        </div>
+        <div>
+          <span class="tag">方案一</span>
+          <h3>智能门禁与通行管理</h3>
+          <p>办公室h1v3智能门禁支持刷卡、二维码、人脸等多种识别方式，可按部门、楼层、时段灵活配置权限，员工入职离职时自动同步权限状态，避免权限残留带来的安全隐患。</p>
+          <ul class="feature-list">
+            <li>多凭证兼容，减少员工重复办卡</li>
+            <li>分区分时权限策略，精细到单个门点</li>
+            <li>异常通行实时提醒，联动视频留痕</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-media">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=70" alt="办公室h1v3访客登记前台，访客通过线上预约完成登记" loading="lazy">
+        </div>
+        <div>
+          <span class="tag">方案二</span>
+          <h3>访客预约与前台管理</h3>
+          <p>办公室h1v3访客管理支持线上预约、二维码核验与临时登记三种模式。被访人可提前确认来访时间与区域范围，访客到访后按引导路线通行，离场自动失效，全程记录可查。</p>
+          <ul class="feature-list">
+            <li>预约到访自动通知被访人</li>
+            <li>临时访客快速登记，排队时间更短</li>
+            <li>访问区域与时限自动控制</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-media">
+          <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=800&q=70" alt="办公室h1v3办公环境监测面板，显示温湿度与空气质量数据" loading="lazy">
+        </div>
+        <div>
+          <span class="tag">方案三</span>
+          <h3>办公环境与用电监测</h3>
+          <p>办公室h1v3对办公区的温湿度、空气质量与重点回路用电进行持续监测，数据超出阈值时自动推送提醒。夜间与节假日可设置节能策略，帮助行政团队平衡舒适度与能耗成本。</p>
+          <ul class="feature-list">
+            <li>重点区域环境数据可视化看板</li>
+            <li>异常用电与超温超湿自动告警</li>
+            <li>定时与联动节能策略灵活配置</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="solution">
+        <div class="solution-media">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=70" alt="办公室h1v3运维团队在控制中心查看办公安全数据与工单" loading="lazy">
+        </div>
+        <div>
+          <span class="tag">方案四</span>
+          <h3>运维托管与应急响应</h3>
+          <p>办公室h1v3提供设备巡检、故障工单与远程支持服务。当门禁异常或告警触发时，值班人员在约定时限内响应，必要时提供现场处置，保障企业办公秩序不受影响。</p>
+          <ul class="feature-list">
+            <li>定期巡检报告，隐患提前发现</li>
+            <li>工单全程跟踪，处置结果可查</li>
+            <li>备件与应急通道支持远程协同</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" id="data">
+    <div class="container">
+      <h2 class="section-title" style="color:#fff;text-align:center">办公室h1v3 运营数据概览</h2>
+      <p class="section-lead" style="color:#cfe3f1;text-align:center;margin:0 auto 2rem">来自一线办公园区与总部大楼项目的运行统计，体现办公室h1v3方案的稳定性与服务响应能力。</p>
+      <div class="grid grid-4">
+        <div class="stat"><strong>1,280+</strong><span>已接入办公门点</span></div>
+        <div class="stat"><strong>98.6%</strong><span>设备在线率</span></div>
+        <div class="stat"><strong>15分钟</strong><span>告警平均响应</span></div>
+        <div class="stat"><strong>320万</strong><span>月度通行记录</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes">
+    <div class="container">
+      <h2 class="section-title">办公室h1v3 应用场景</h2>
+      <p class="section-lead">不同规模、不同业态的企业办公空间，对安全与效率的侧重点各不相同。办公室h1v3按场景组织能力，让方案更贴合实际使用习惯。</p>
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="场景筛选">
+        <button class="chip active" data-filter="all">全部场景</button>
+        <button class="chip" data-filter="hq">总部办公楼</button>
+        <button class="chip" data-filter="branch">分支机构</button>
+        <button class="chip" data-filter="mixed">混合办公</button>
+      </div>
+      <div class="grid grid-3" id="sceneGrid">
+        <article class="card" data-cat="hq">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=70" alt="总部办公楼玻璃幕墙外观，办公室h1v3用于楼宇统一门禁管理" loading="lazy"></div>
+          <h3>总部办公楼统一管控</h3>
+          <p>多楼层、多部门、多出入口的总部大楼，通过办公室h1v3实现统一权限体系与集中告警看板，行政与安保团队在同一界面内完成日常管理。</p>
+        </article>
+        <article class="card" data-cat="branch">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=70" alt="分支机构小型办公区，办公室h1v3轻量门禁与访客登记" loading="lazy"></div>
+          <h3>分支机构轻量部署</h3>
+          <p>面积有限、人员较少的办公点，办公室h1v3提供精简配置，单套设备即可覆盖大门、前台与主要办公区，降低建造成本与维护复杂度。</p>
+        </article>
+        <article class="card" data-cat="mixed">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=700&q=70" alt="混合办公场景下的共享工位区，办公室h1v3按预约控制通行" loading="lazy"></div>
+          <h3>混合办公与共享工位</h3>
+          <p>在弹性办公模式下，办公室h1v3可按工位预约记录动态开通通行权限，既保障办公区域安全，也让共享空间的使用更加有序。</p>
+        </article>
+        <article class="card" data-cat="hq">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=700&q=700&q=70" alt="总部办公楼前台访客接待区，办公室h1v3访客预约核验" loading="lazy"></div>
+          <h3>重要区域分级管控</h3>
+          <p>机房、档案室与研发区等敏感区域，办公室h1v3支持多因子验证与二次确认，访问记录完整留档，便于事后审计与合规检查。</p>
+        </article>
+        <article class="card" data-cat="branch">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=70" alt="分支机构会议室区域，办公室h1v3联动会议室预约与通行" loading="lazy"></div>
+          <h3>会议室与办公区联动</h3>
+          <p>通过办公室h1v3将会议室预约与门禁权限关联，参会人员在预约时段内可直接进入，会议结束后权限自动回收，减少人工协调。</p>
+        </article>
+        <article class="card" data-cat="mixed">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=700&q=70" alt="远程与驻场团队协作场景，办公室h1v3按到岗情况调整通行策略" loading="lazy"></div>
+          <h3>到岗策略灵活调整</h3>
+          <p>当团队采用轮岗或集中到岗安排时，办公室h1v3可按排班批量调整通行时间窗口，避免非到岗日无效通行记录干扰统计。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <h2 class="section-title">办公室h1v3 行业资讯与观察</h2>
+      <p class="section-lead">办公安全与空间运营领域正在持续变化。以下为办公室h1v3团队整理的近期观察与项目动态，供企业行政与安全负责人参考。</p>
+      <div class="grid grid-2">
+        <article class="card news-item" data-id="n1">
+          <div class="date">03<span>12月</span></div>
+          <div>
+            <h3>办公室h1v3发布新版访客流程，缩短高峰登记时间</h3>
+            <p>新版流程将预约核验与临时登记合并为单一入口，前台人员可在同一界面处理多类型访客，预计早高峰阶段人均登记时间缩短约四成，同时在访客离场后自动回收临时权限。</p>
+            <div class="actions">
+              <button class="like-btn" data-count="42">♡ 点赞 42</button>
+              <button class="fav-btn">☆ 收藏</button>
+              <button class="copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="card news-item" data-id="n2">
+          <div class="date">28<span>11月</span></div>
+          <div>
+            <h3>办公环境监测成为企业行政年度重点事项</h3>
+            <p>越来越多企业将办公区温湿度与空气质量纳入日常管理指标。办公室h1v3通过长期运行数据发现，合理设置环境阈值并联动新风策略，有助于降低设备空转与人员不适反馈。</p>
+            <div class="actions">
+              <button class="like-btn" data-count="31">♡ 点赞 31</button>
+              <button class="fav-btn">☆ 收藏</button>
+              <button class="copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="card news-item" data-id="n3">
+          <div class="date">19<span>11月</span></div>
+          <div>
+            <h3>办公室h1v3完成某总部园区阶段性升级</h3>
+            <p>该园区在不中断日常办公的前提下完成门禁与访客模块的平滑切换，原有门禁控制器得以保留，新增统一管理平台后，告警处置与记录查询效率明显提升。</p>
+            <div class="actions">
+              <button class="like-btn" data-count="57">♡ 点赞 57</button>
+              <button class="fav-btn">☆ 收藏</button>
+              <button class="copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+        <article class="card news-item" data-id="n4">
+          <div class="date">06<span>11月</span></div>
+          <div>
+            <h3>权限审计：企业办公安全管理中被低估的一环</h3>
+            <p>办公室h1v3建议企业定期核对门禁权限清单，重点关注离职人员、外包人员与临时授权记录。清晰的权限边界不仅是安全要求，也能减少办公区域内的无效通行干扰。</p>
+            <div class="actions">
+              <button class="like-btn" data-count="24">♡ 点赞 24</button>
+              <button class="fav-btn">☆ 收藏</button>
+              <button class="copy-btn">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title">办公室h1v3 常见问答</h2>
+      <p class="section-lead">企业在了解与选型办公室h1v3方案时，最常关注的几个问题汇总如下，点击问题可展开查看说明。</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">办公室h1v3能否兼容现有的门禁设备？</button>
+          <div class="faq-a"><p>办公室h1v3在设计上支持主流门禁控制器与身份凭证的接入，项目启动前会先进行现场盘点，评估既有设备的可用性，再决定保留、改造或替换，尽量保护企业既有投入。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">实施过程会不会影响企业正常办公？</button>
+          <div class="faq-a"><p>办公室h1v3通常按楼层或区域分批实施，并尽量利用非办公时段完成关键切换。对于必须现场作业的环节，会提前与行政团队确认时间窗口与影响范围。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">访客信息与通行数据如何保障安全？</button>
+          <div class="faq-a"><p>办公室h1v3对访问记录进行分级存储与权限控制，仅授权角色可查询完整信息；访客个人信息按企业内控要求设置留存期限，到期后按策略处理。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">小规模办公点是否适合采用办公室h1v3？</button>
+          <div class="faq-a"><p>适合。办公室h1v3提供精简配置组合，覆盖大门、前台与主要办公区，部署成本与维护复杂度都较低，后续企业扩张时可在同一体系内平滑增加门点。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">出现告警时，办公室h1v3如何响应？</button>
+          <div class="faq-a"><p>系统会在告警触发后推送至值班人员，并按事件等级启动处置流程。常规异常由远程支持协助排查，需要现场处理的会在约定时限内安排人员到场。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta-band">
+        <h2>与办公室h1v3一起规划办公安全</h2>
+        <p>无论您正在筹备新办公区，还是希望改造既有楼宇的通行与访客管理，办公室h1v3团队都可提供现场勘察、方案建议与实施路径规划，帮助企业在预算与节奏之间找到合适方案。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <button class="btn btn-primary" id="openModal">预约方案咨询</button>
+          <button class="btn btn-ghost" id="copyContact">复制联系邮箱</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>办公室h1v3</h4>
+        <p style="font-size:.92rem">办公室h1v3专注企业办公安全与空间智能化，提供门禁通行、访客管理、环境监测与运维托管服务，助力企业高效、安全、有序运营。</p>
+      </div>
+      <div>
+        <h4>安全方案</h4>
+        <ul>
+          <li><a href="#solutions">智能门禁与通行管理</a></li>
+          <li><a href="#solutions">访客预约与前台管理</a></li>
+          <li><a href="#solutions">办公环境与用电监测</a></li>
+          <li><a href="#solutions">运维托管与应急响应</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解我们</h4>
+        <ul>
+          <li><a href="#about">关于办公室h1v3</a></li>
+          <li><a href="#data">运营数据概览</a></li>
+          <li><a href="#scenes">应用场景</a></li>
+          <li><a href="#news">行业资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与支持</h4>
+        <ul>
+          <li>咨询邮箱：service@h1v3-office.cn</li>
+          <li>服务热线：400-000-0000</li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">预约方案咨询</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 办公室h1v3 品牌官方网站 · 企业办公安全与智能化解决方案</div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">预约办公室h1v3方案咨询</h3>
+    <p>感谢您对办公室h1v3的关注。请将企业名称、办公面积与主要诉求发送至 service@h1v3-office.cn，我们将安排顾问与您联系，提供现场勘察与方案建议。</p>
+    <p>服务时间：工作日 9:00–18:00</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "办公室h1v3",
+  "url": "https://www.h1v3-office.cn/",
+  "description": "办公室h1v3专注企业办公安全与智能化，提供门禁系统、访客管理、环境监测与运维服务。",
+  "foundingDate": "2018",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": "service@h1v3-office.cn",
+    "availableLanguage": "Chinese"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  var filterBar=document.getElementById('filterBar');
+  var cards=document.querySelectorAll('#sceneGrid .card');
+  filterBar.addEventListener('click',function(e){
+    var btn=e.target.closest('.chip');
+    if(!btn)return;
+    filterBar.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active')});
+    btn.classList.add('active');
+    var f=btn.dataset.filter;
+    cards.forEach(function(card){
+      card.style.display=(f==='all'||card.dataset.cat===f)?'':'none';
+    });
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show')},2200);
+  }
+
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var base=parseInt(btn.dataset.count,10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        btn.textContent='♡ 点赞 '+base;
+      }else{
+        btn.classList.add('liked');
+        btn.textContent='♥ 已赞 '+(base+1);
+        showToast('感谢您的点赞支持');
+      }
+    });
+  });
+
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(btn.classList.contains('faved')){
+        btn.classList.remove('faved');
+        btn.textContent='☆ 收藏';
+      }else{
+        btn.classList.add('faved');
+        btn.textContent='★ 已收藏';
+        showToast('已加入收藏，方便稍后查看');
+      }
+    });
+  });
+
+  function copyText(text,msg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){showToast(msg)},function(){showToast('复制失败，请手动复制')});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=text;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast(msg);}catch(err){showToast('复制失败，请手动复制');}
+      document.body.removeChild(ta);
+    }
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      copyText('https://www.h1v3-office.cn/','链接已复制到剪贴板');
+    });
+  });
+
+  var copyContact=document.getElementById('copyContact');
+  if(copyContact){
+    copyContact.addEventListener('click',function(){
+      copyText('service@h1v3-office.cn','联系邮箱已复制');
+    });
+  }
+
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var isOpen=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',isOpen?'true':'false');
+    });
+  });
+
+  var modalMask=document.getElementById('modalMask');
+  document.getElementById('openModal').addEventListener('click',function(){
+    modalMask.classList.add('show');
+  });
+  document.getElementById('modalClose').addEventListener('click',function(){
+    modalMask.classList.remove('show');
+  });
+  modalMask.addEventListener('click',function(e){
+    if(e.target===modalMask)modalMask.classList.remove('show');
+  });
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show')}else{toTop.classList.remove('show')}
+  });
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){modalMask.classList.remove('show');mainNav.classList.remove('open');navToggle.setAttribute('aria-expanded','false');}
+  });
+})();
+</script>
+</body>
+</html>
